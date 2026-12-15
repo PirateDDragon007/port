@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DD · Iris Classification E-Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Courier+Prime&display=swap');
+:root{
+  --bg:#050003; --panel:#0a0508; --side:#0d0006; --line:#4a0000;
+  --red:#c40000; --hot:#ff2a2a; --txt:#b8b0b0; --dim:#7a7a8a; --term:#33ff33;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 30%,#1a0006 0%,transparent 40%),
+    radial-gradient(circle at 80% 70%,#0a0014 0%,transparent 40%),
+    repeating-linear-gradient(0deg,#060003,#060003 2px,#0a0005 2px,#0a0005 4px);
+  color:#8a1f1f;
+  font-family:"Courier Prime","Courier New",monospace;
+  line-height:1.55;
+}
+a{color:#b30000;text-decoration:none}
+a:hover{color:var(--hot);text-shadow:0 0 6px red}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+
+.container{
+  max-width:960px;margin:20px auto;
+  background:var(--panel);
+  border:2px solid var(--line);
+  box-shadow:0 0 40px #330000,inset 0 0 60px #000;
+  padding:12px;
+}
+h1{
+  text-align:center;
+  font-family:"UnifrakturMaguntia",cursive;
+  color:var(--red);
+  font-size:clamp(34px,8vw,52px);
+  text-shadow:0 0 10px red,0 0 25px #660000;
+  letter-spacing:2px;margin:.2em 0 0;font-weight:400;
+}
+.subtitle{text-align:center;color:#5a5a6a;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin:4px 0}
+.sigil{text-align:center;color:#6b0f0f;font-size:22px;letter-spacing:12px;margin:10px 0;text-shadow:0 0 8px red}
+
+.navbar{
+  background:#120005;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px;
+}
+.navbar button{
+  background:none;border:1px solid transparent;color:#999;
+  font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 12px;cursor:pointer;
+}
+.navbar button:hover{color:var(--hot);border-color:#330000}
+.navbar button[aria-selected=true]{
+  color:#fff;background:#2a0000;border-color:var(--line);text-shadow:0 0 8px red;
+}
+
+.scan{background:#000;border:1px solid #2a2a2a;color:var(--term);padding:6px 10px;font-size:12px;margin:10px 0}
+.scan .cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.warning{
+  background:#1a0000;color:#f33;border:1px dashed #660000;
+  text-align:center;font-weight:700;padding:6px;margin:12px 0;
+  font-size:13px;letter-spacing:1px;
+}
+.flicker{animation:fl 2.4s infinite}
+@keyframes fl{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,22%,24%,55%{opacity:.25}}
+
+.layout{display:flex}
+.sidebar{
+  background:var(--side);border-right:1px solid #330000;
+  width:210px;flex:none;padding:10px;color:var(--dim);font-size:12px;
+}
+.main{flex:1;min-width:0;padding:12px 16px;color:var(--txt)}
+.readout{background:#000;border:1px solid #222;color:var(--term);font-size:11px;padding:8px;margin:6px 0 12px;white-space:pre-line}
+.counter{background:#000;color:var(--term);border:1px solid #222;padding:3px 8px;display:inline-block;letter-spacing:4px}
+
+h2{color:var(--red);border-bottom:1px solid var(--line);padding-bottom:4px;font-size:18px;letter-spacing:1px;text-transform:uppercase;margin-top:0}
+h3{color:#d33;font-size:15px;margin:0 0 6px}
+section[hidden]{display:none}
+
+.entry{
+  border:1px solid #330000;background:#050002;
+  padding:12px 14px;margin:12px 0;
+}
+.entry:hover{border-color:#6b0000}
+.tag{display:inline-block;font-size:11px;color:#999;border:1px solid #333;padding:0 6px;margin:4px 4px 0 0}
+.status{float:right;font-size:11px;color:var(--term)}
+.status.wip{color:#d9a400}
+
+.divider{text-align:center;color:var(--line);margin:14px 0;letter-spacing:10px}
+
+/* Metric cards */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;margin:14px 0;
+}
+.metric{
+  background:#000;border:1px solid #2a2a2a;padding:12px 10px;text-align:center;
+}
+.metric .val{font-size:22px;color:var(--term);font-weight:700;letter-spacing:1px}
+.metric .lbl{font-size:11px;color:#777;margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+
+/* Comparison table */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid #330000;padding:8px 10px;text-align:left}
+th{background:#120005;color:#ccc;letter-spacing:1px;font-size:12px}
+td{color:var(--txt)}
+tr:hover td{background:#0d0006}
+.best{color:var(--term);font-weight:700}
+
+.team{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.member{
+  flex:1;min-width:180px;background:#000;border:1px solid #2a2a2a;
+  padding:12px;text-align:center;
+}
+.member .name{color:var(--red);font-size:15px;margin-bottom:4px}
+.member .role{color:#888;font-size:12px}
+
+.vault{border:1px solid #1d3d1d;background:#000;padding:10px;margin:12px 0}
+.vault h3{color:var(--term)}
+.vault .file{
+  display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;
+  border-bottom:1px dotted #1d3d1d;padding:6px 0;font-size:13px;color:#9c9;
+}
+.vault .file a{color:var(--term)}
+.vault .file a:hover{text-shadow:0 0 6px #3f3}
+.vault .empty{color:#686;font-size:13px}
+
+.footer{
+  text-align:center;font-size:10px;color:#444;margin-top:16px;
+  border-top:1px solid #330000;padding-top:8px;letter-spacing:1px;
+}
+
+code{background:#111;padding:1px 5px;border:1px solid #333;font-size:12px;color:#9c9}
+
+@media(max-width:700px){
+  .layout{flex-direction:column}
+  .sidebar{width:auto;border-right:0;border-bottom:1px solid #330000}
+}
+@media(prefers-reduced-motion:reduce){.flicker,.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>DD</h1>
+  <p class="subtitle">Iris Flower Species Classification · E-Portfolio</p>
+  <div class="sigil" aria-hidden="true">☾ ⛧ ☉ ⛧ ☽</div>
+
+  <nav class="navbar" role="tablist" aria-label="Portfolio sections">
+    <button role="tab" data-tab="about">About</button>
+    <button role="tab" data-tab="overview">Overview</button>
+    <button role="tab" data-tab="data">Data</button>
+    <button role="tab" data-tab="models">Models</button>
+    <button role="tab" data-tab="results">Results</button>
+    <button role="tab" data-tab="files">Files</button>
+    <button role="tab" data-tab="reflection">Reflection</button>
+  </nav>
+
+  <div class="scan">&gt; INITIALISING... OK<br>&gt; SUBJECT: DD &nbsp;|&nbsp; PROJECT: Iris Classification &nbsp;|&nbsp; ACTIVE: <span id="activeFile">about</span><span class="cur">_</span></div>
+  <div class="warning flicker">⚠ EDUCATIONAL MACHINE LEARNING PROJECT · MANAV RACHNA UNIVERSITY ⚠</div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <b>:: SUBJECT ::</b><br>
+      DD<br>
+      B.Tech CSE · GenAI<br>
+      Manav Rachna University<br>
+      Class of 2029<br><br>
+
+      <b>:: PARTNER ::</b><br>
+      Aditya Bhardwaj<br><br>
+
+      <b>:: PROJECT ::</b><br>
+      Iris Species Classification<br>
+      KNN · Linear SVM · LogReg<br><br>
+
+      <b>:: VISITOR COUNT ::</b><br>
+      <span class="counter" id="counter">000001</span><br>
+      <div class="readout">DAY 001
+focus: ML classification
+status: online
+models: 3</div>
+
+      <b>:: CONTACT ::</b><br>
+      <a href="mailto:you@example.com">you@example.com</a><br>
+      <a href="https://github.com/your-username">github</a>
+    </aside>
+
+    <main class="main">
+
+      <!-- ==================== ABOUT ==================== -->
+      <section id="about">
+        <h2>About</h2>
+        <p>I’m <b>DD</b>, a B.Tech Computer Science student specialising in Generative AI at Manav Rachna University. This e-portfolio documents a classic multi-class classification experiment on the Iris dataset, completed together with my partner <b>Aditya Bhardwaj</b>.</p>
+        <p>We implemented and compared three supervised algorithms — K-Nearest Neighbors, Linear Support Vector Machine, and Logistic Regression — under identical data conditions, preprocessing, and evaluation protocol.</p>
+
+        <div class="divider">◯ ⛧ ◯</div>
+
+        <h3>Team</h3>
+        <div class="team">
+          <div class="member">
+            <div class="name">DD</div>
+            <div class="role">Primary author · Modelling &amp; evaluation</div>
+          </div>
+          <div class="member">
+            <div class="name">Aditya Bhardwaj</div>
+            <div class="role">Partner · Data &amp; analysis</div>
+          </div>
+        </div>
+
+        <div class="divider">◯ ⛧ ◯</div>
+
+        <p><b>Skills demonstrated:</b> Python · pandas · NumPy · scikit-learn · matplotlib · seaborn · train/test design · feature scaling · cross-validation · model comparison</p>
+      </section>
+
+      <!-- ==================== OVERVIEW ==================== -->
+      <section id="overview" hidden>
+        <h2>Overview</h2>
+        <p>The task is to classify Iris flowers into one of three species (<code>setosa</code>, <code>versicolor</code>, <code>virginica</code>) using four continuous measurements: sepal length, sepal width, petal length and petal width.</p>
+
+        <h3>Experiment design</h3>
+        <div class="entry">
+          <ul style="margin:0;padding-left:18px">
+            <li>Dataset: classic Iris (150 samples, balanced 50/50/50)</li>
+            <li>Split: stratified 75% train / 25% test</li>
+            <li>Random state: 21 (fully reproducible)</li>
+            <li>Preprocessing: StandardScaler fitted only on training data</li>
+            <li>Models: KNN (k=5), Linear SVM (C=1.0), Logistic Regression</li>
+            <li>Metrics: Accuracy, Confusion Matrix, Classification Report, 5-fold CV</li>
+          </ul>
+        </div>
+
+        <h3>Why these three models?</h3>
+        <p>They represent three different inductive biases — instance-based (KNN), maximum-margin (SVM), and probabilistic linear (Logistic Regression) — allowing a clean comparison of how each handles the moderate overlap between <i>versicolor</i> and <i>virginica</i>.</p>
+      </section>
+
+      <!-- ==================== DATA ==================== -->
+      <section id="data" hidden>
+        <h2>Data</h2>
+        <p>We used the standard Iris dataset (150 rows × 4 numeric features + species label). The data is perfectly balanced and contains no missing values.</p>
+
+        <div class="entry">
+          <h3>Feature summary</h3>
+          <table>
+            <tr><th>Feature</th><th>Description</th></tr>
+            <tr><td>SepalLengthCm</td><td>Length of the sepal in centimetres</td></tr>
+            <tr><td>SepalWidthCm</td><td>Width of the sepal in centimetres</td></tr>
+            <tr><td>PetalLengthCm</td><td>Length of the petal in centimetres</td></tr>
+            <tr><td>PetalWidthCm</td><td>Width of the petal in centimetres</td></tr>
+            <tr><td>Species</td><td>Target: setosa / versicolor / virginica</td></tr>
+          </table>
+        </div>
+
+        <div class="entry">
+          <h3>Class distribution</h3>
+          <p>setosa — 50 &nbsp;|&nbsp; versicolor — 50 &nbsp;|&nbsp; virginica — 50</p>
+          <p>Because the classes are balanced, accuracy is a meaningful metric (unlike many real-world fraud or medical tasks).</p>
+        </div>
+
+        <div class="entry">
+          <h3>Key observation from EDA</h3>
+          <p>Petal measurements cleanly separate <b>setosa</b> from the other two species. <b>Versicolor</b> and <b>virginica</b> show noticeable overlap in feature space — this is where all three models make their (few) errors.</p>
+        </div>
+      </section>
+
+      <!-- ==================== MODELS ==================== -->
+      <section id="models" hidden>
+        <h2>Models</h2>
+        <p>All three models were trained on the same scaled training set and evaluated on the same held-out test set.</p>
+
+        <div class="entry">
+          <h3>1. K-Nearest Neighbors (k=5)</h3>
+          <p>Instance-based classifier. A test sample is assigned the majority class among its five nearest neighbours in the scaled feature space.</p>
+          <span class="tag">sklearn.neighbors.KNeighborsClassifier</span>
+          <span class="tag">n_neighbors=5</span>
+        </div>
+
+        <div class="entry">
+          <h3>2. Linear Support Vector Machine</h3>
+          <p>Maximum-margin linear classifier. Finds the hyperplane that maximises the margin between classes.</p>
+          <span class="tag">sklearn.svm.SVC</span>
+          <span class="tag">kernel="linear"</span>
+          <span class="tag">C=1.0</span>
+        </div>
+
+        <div class="entry">
+          <h3>3. Logistic Regression</h3>
+          <p>Probabilistic linear model using the softmax (multinomial) formulation for three classes.</p>
+          <span class="tag">sklearn.linear_model.LogisticRegression</span>
+          <span class="tag">max_iter=1000</span>
+          <span class="tag">random_state=21</span>
+        </div>
+
+        <div class="entry">
+          <h3>Preprocessing pipeline</h3>
+          <p><code>StandardScaler</code> is fitted exclusively on the training fold and then applied to the test fold. For cross-validation we wrap each estimator in a <code>Pipeline</code> so that scaling is redone inside every fold — preventing data leakage.</p>
+        </div>
+      </section>
+
+      <!-- ==================== RESULTS ==================== -->
+      <section id="results" hidden>
+        <h2>Results</h2>
+
+        <h3>Test-set performance (38 samples)</h3>
+        <div class="metrics">
+          <div class="metric">
+            <div class="val">94.74%</div>
+            <div class="lbl">KNN Accuracy</div>
+          </div>
+          <div class="metric">
+            <div class="val">97.37%</div>
+            <div class="lbl">Linear SVM</div>
+          </div>
+          <div class="metric">
+            <div class="val">97.37%</div>
+            <div class="lbl">Logistic Reg.</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Test Accuracy</th>
+              <th>Correct / 38</th>
+              <th>5-fold CV mean</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>KNN (k=5)</td>
+              <td>94.74%</td>
+              <td>36 / 38</td>
+              <td>0.9600</td>
+            </tr>
+            <tr>
+              <td class="best">Linear SVM</td>
+              <td class="best">97.37%</td>
+              <td class="best">37 / 38</td>
+              <td class="best">0.9667</td>
+            </tr>
+            <tr>
+              <td class="best">Logistic Regression</td>
+              <td class="best">97.37%</td>
+              <td class="best">37 / 38</td>
+              <td>0.9600</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="entry">
+          <h3>Confusion matrix summary</h3>
+          <p><b>Setosa</b> was classified perfectly by every model (12/12).</p>
+          <p>All errors occurred between <b>versicolor</b> and <b>virginica</b> — exactly where the feature distributions overlap.</p>
+          <ul style="margin:8px 0 0;padding-left:18px">
+            <li>KNN: one versicolor → virginica, one virginica → versicolor</li>
+            <li>Linear SVM &amp; Logistic Regression: one versicolor → virginica (all other samples correct)</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Takeaway</h3>
+          <p>On this small, clean, balanced dataset the linear models (SVM and Logistic Regression) slightly outperform KNN. The margin is small; all three algorithms are highly effective. The experiment confirms that proper stratified splitting and leakage-free scaling matter more than the choice between these three classical methods.</p>
+        </div>
+      </section>
+
+      <!-- ==================== FILES ==================== -->
+      <section id="files" hidden>
+        <h2>Files</h2>
+        <p>All project artefacts are public. Download anything you need.</p>
+
+        <div class="vault">
+          <h3>&gt; PROJECT FILE VAULT</h3>
+          <div class="file">
+            <span>Iris.csv — full dataset (150 rows)</span>
+            <a href="Iris.csv" download>[ DOWNLOAD ]</a>
+          </div>
+          <div class="file">
+            <span>Iris_Classification_Colab.py — complete runnable script</span>
+            <a href="Iris_Classification_Colab.py" download>[ DOWNLOAD ]</a>
+          </div>
+          <div class="file">
+            <span>Iris_Classification_New_Model_With_Code.pdf — full report with outputs</span>
+            <a href="Iris_Classification_New_Model_With_Code.pdf" download>[ DOWNLOAD ]</a>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>How to reproduce</h3>
+          <ol style="margin:0;padding-left:18px">
+            <li>Download <code>Iris.csv</code> and the Python script</li>
+            <li>Open Google Colab</li>
+            <li>Upload both files</li>
+            <li>Run the script top-to-bottom</li>
+          </ol>
+          <p style="margin-top:8px">Required packages: <code>pandas numpy matplotlib seaborn scikit-learn</code></p>
+        </div>
+      </section>
+
+      <!-- ==================== REFLECTION ==================== -->
+      <section id="reflection" hidden>
+        <h2>Reflection</h2>
+
+        <div class="entry">
+          <h3>What went well</h3>
+          <p>Using a fixed random seed and stratified split made every result fully reproducible. Wrapping the scaler inside a Pipeline for cross-validation removed any risk of leakage. The three models were deliberately kept simple so the comparison stayed fair.</p>
+        </div>
+
+        <div class="entry">
+          <h3>What we learned</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Even on a toy dataset, small design decisions (stratify, random_state, fit-on-train-only) change the numbers.</li>
+            <li>Visual EDA immediately predicted where the models would struggle — the versicolor/virginica overlap.</li>
+            <li>Linear models can still be competitive when the decision boundary is roughly linear and the sample size is small.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Next steps</h3>
+          <p>Possible extensions: hyper-parameter search for KNN’s k, non-linear SVM kernels, decision-tree / random-forest baselines, and a simple web demo that lets a user input four measurements and get a prediction.</p>
+        </div>
+
+        <div class="divider">◯ ⛧ ◯</div>
+        <p style="text-align:center;color:#666;font-size:13px">
+          Project completed by <b>DD</b> &amp; <b>Aditya Bhardwaj</b><br>
+          Manav Rachna University · Machine Learning coursework
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="divider">⛧ ☾ ⛧</div>
+  <div class="footer">
+    © DD &amp; Aditya Bhardwaj — Iris Classification E-Portfolio<br>
+    Educational use only · Manav Rachna University
+  </div>
+</div>
+
+<script>
+const tabs = [...document.querySelectorAll("[data-tab]")];
+function show(name){
+  if(!document.getElementById(name)) name = "about";
+  tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== name);
+  document.getElementById("activeFile").textContent = name;
+}
+tabs.forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+try {
+  const n = (parseInt(localStorage.getItem("v") || "0", 10) || 0) + 1;
+  localStorage.setItem("v", n);
+  document.getElementById("counter").textContent = String(n).padStart(6, "0");
+} catch(e) {}
+</script>
+</body>
+</html>
