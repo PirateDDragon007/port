@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>†~ DD ~† Archive of Applied Exploitation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Courier+Prime&display=swap');
+:root{--bg:#050003;--panel:#0a0508;--side:#0d0006;--line:#4a0000;--red:#c40000;--hot:#ff2a2a;--txt:#b8b0b0;--dim:#7a7a8a;--term:#33ff33}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 20% 30%,#1a0006 0%,transparent 40%),radial-gradient(circle at 80% 70%,#0a0014 0%,transparent 40%),repeating-linear-gradient(0deg,#060003,#060003 2px,#0a0005 2px,#0a0005 4px);color:#8a1f1f;font-family:"Courier Prime","Courier New",monospace;line-height:1.55}
+a{color:#b30000;text-decoration:none}a:hover{color:var(--hot);text-shadow:0 0 6px red}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.container{max-width:900px;margin:20px auto;background:var(--panel);border:2px solid var(--line);box-shadow:0 0 40px #330000,inset 0 0 60px #000;padding:12px}
+h1{text-align:center;font-family:"UnifrakturMaguntia",cursive;color:var(--red);font-size:clamp(34px,8vw,52px);text-shadow:0 0 10px red,0 0 25px #660000;letter-spacing:2px;margin:.2em 0 0;font-weight:400}
+.subtitle{text-align:center;color:#5a5a6a;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin:4px 0}
+.sigil{text-align:center;color:#6b0f0f;font-size:22px;letter-spacing:12px;margin:10px 0;text-shadow:0 0 8px red}
+.navbar{background:#120005;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px}
+.navbar button{background:none;border:1px solid transparent;color:#999;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:7px 12px;cursor:pointer}
+.navbar button:hover{color:var(--hot);border-color:#330000}
+.navbar button[aria-selected=true]{color:#fff;background:#2a0000;border-color:var(--line);text-shadow:0 0 8px red}
+.scan{background:#000;border:1px solid #2a2a2a;color:var(--term);padding:6px 10px;font-size:12px;margin:10px 0}
+.scan .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.warning{background:#1a0000;color:#f33;border:1px dashed #660000;text-align:center;font-weight:700;padding:6px;margin:12px 0;font-size:13px;letter-spacing:1px}
+.flicker{animation:fl 2.4s infinite}@keyframes fl{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,22%,24%,55%{opacity:.25}}
+.layout{display:flex}
+.sidebar{background:var(--side);border-right:1px solid #330000;width:200px;flex:none;padding:10px;color:var(--dim);font-size:12px}
+.main{flex:1;min-width:0;padding:12px 16px;color:var(--txt)}
+.readout{background:#000;border:1px solid #222;color:var(--term);font-size:11px;padding:8px;margin:6px 0 12px;white-space:pre-line}
+.counter{background:#000;color:var(--term);border:1px solid #222;padding:3px 8px;display:inline-block;letter-spacing:4px}
+h2{color:var(--red);border-bottom:1px solid var(--line);padding-bottom:4px;font-size:18px;letter-spacing:1px;text-transform:uppercase;margin-top:0}
+h3{color:#d33;font-size:15px;margin:0 0 4px}
+section[hidden]{display:none}
+.entry{border:1px solid #330000;background:#050002;padding:10px 12px;margin:10px 0}
+.entry:hover{border-color:#6b0000}
+.tag{display:inline-block;font-size:11px;color:#999;border:1px solid #333;padding:0 6px;margin:4px 4px 0 0}
+.status{float:right;font-size:11px;color:var(--term)}
+.status.wip{color:#d9a400}
+.divider{text-align:center;color:var(--line);margin:14px 0;letter-spacing:10px}
+.vault{border:1px solid #1d3d1d;background:#000;padding:10px;margin:12px 0}
+.vault h3{color:var(--term)}
+.vault .file{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px dotted #1d3d1d;padding:6px 0;font-size:13px;color:#9c9}
+.vault .file a{color:var(--term)}.vault .file a:hover{text-shadow:0 0 6px #3f3}
+.vault .empty{color:#686;font-size:13px}
+.footer{text-align:center;font-size:10px;color:#444;margin-top:16px;border-top:1px solid #330000;padding-top:8px;letter-spacing:1px}
+@media(max-width:700px){.layout{flex-direction:column}.sidebar{width:auto;border-right:0;border-bottom:1px solid #330000}}
+@media(prefers-reduced-motion:reduce){.flicker,.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>DD</h1>
+  <p class="subtitle">Archive of Applied Exploitation · Personal Dossier</p>
+  <div class="sigil" aria-hidden="true">☾ ⛧ ☉ ⛧ ☽</div>
+
+  <nav class="navbar" role="tablist" aria-label="Portfolio sections">
+    <button role="tab" data-tab="about">About me</button>
+    <button role="tab" data-tab="exploits">Exploits done</button>
+    <button role="tab" data-tab="projects">Projects</button>
+    <button role="tab" data-tab="mini">Mini-projects</button>
+    <button role="tab" data-tab="learning">Learning</button>
+  </nav>
+
+  <div class="scan">&gt; INITIALISING... OK<br>&gt; SUBJECT: DD &nbsp;|&nbsp; ACTIVE FILE: <span id="activeFile">about</span><span class="cur">_</span></div>
+  <div class="warning flicker">⚠ ALL MATERIALS ARE FOR EDUCATIONAL AND CTF USE ⚠</div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <b>:: SUBJECT ::</b><br>DD<br>B.Tech CSE · GenAI<br>Manav Rachna University<br>Class of 2029<br><br>
+      <b>:: AFFILIATION ::</b><br>CYCO, university cybersecurity club<br><br>
+      <b>:: VISITOR COUNT ::</b><br><span class="counter" id="counter">000001</span><br>
+      <div class="readout">DAY 001
+focus: security + ML
+anomalies: 0
+---
+status: online</div>
+      <b>:: CONTACT ::</b><br><a href="mailto:you@example.com">you@example.com</a><br><a href="https://github.com/your-username">github</a>
+    </aside>
+
+    <main class="main">
+      <section id="about">
+        <h2>About me</h2>
+        <p>I’m DD, a B.Tech CSE student specialising in Generative AI at Manav Rachna University. I work where security and machine learning meet: building CTF challenges, taking apart game engines and disc images, and teaching machines to spot what humans miss.</p>
+        <p>At CYCO, our cybersecurity club, I help design challenges and run the infrastructure behind them. Outside coursework I mod games, experiment with steganography, and build things from scratch to understand them.</p>
+        <div class="divider">◯ ⛧ ◯</div>
+        <p><b>Skills:</b> Python · Node.js/Express · FastAPI/Flask/Django · Docker · Linux (Arch) · Ghidra · networking · NumPy/pandas · transformers/RAG</p>
+      </section>
+
+      <section id="exploits" hidden>
+        <h2>Exploits done</h2>
+        <p>Reverse engineering, forensics and challenge solves. Write-ups can be linked from each entry.</p>
+        <div class="entry"><h3>PS1 disc forensics</h3>Raw CD sector analysis: XOR recovery, timecode steganography and magic-subheader decryption, with a full solve script.<br><span class="tag">forensics</span><span class="tag">CTF</span><span class="tag">python</span></div>
+        <div class="entry"><h3>Ravenfield patching</h3>Decompiled Unity/C# with dnSpy and patched invincibility and infinite ammo.<br><span class="tag">dnSpy</span><span class="tag">C#</span><span class="tag">RE</span></div>
+        <div class="entry"><h3>Max Payne 1 engine hacking</h3>Native C++ engine modding using Ghidra and MinHook.<br><span class="tag">Ghidra</span><span class="tag">MinHook</span><span class="tag">C++</span></div>
+        <div class="entry"><h3>PS2 disc image RE</h3>Extracted AFS containers from a UDF/ISO9660 image of Initial D Street Stage.<br><span class="tag">file formats</span><span class="tag">hex analysis</span></div>
+        <div class="entry"><h3>Steganography and polyglots</h3>Hidden content revealed by colour inversion, appended data and polyglot files, analysed in hex.<br><span class="tag">stego</span><span class="tag">forensics</span></div>
+      </section>
+
+      <section id="projects" hidden>
+        <h2>Projects</h2>
+        <div class="entry"><span class="status wip">IN PROGRESS</span><h3>Local AI vulnerability scanner</h3>Runs fully on your machine. A file system crawler feeds secrets detection, YARA and SCA checks against OSV.dev, then an LLM/RAG layer triages the findings.<br><span class="tag">YARA</span><span class="tag">OSV.dev</span><span class="tag">RAG</span><span class="tag">local LLM</span></div>
+        <div class="entry"><span class="status">DEPLOYED</span><h3>Raccoon City CTF</h3>Node/Express backend for challenge deployment, with server-side flags protected by bcrypt, JWTs and rate limiting.<br><span class="tag">Node.js</span><span class="tag">JWT</span><span class="tag">bcrypt</span></div>
+        <div class="entry"><span class="status wip">IN PROGRESS</span><h3>Bandit-style SSH wargame</h3>Docker images and a separate sshd on port 2220 with per-level user accounts, managed by systemd.<br><span class="tag">Docker</span><span class="tag">sshd</span><span class="tag">systemd</span></div>
+        <div class="entry"><h3>beaconhunt</h3>A command-line detector for C2 beaconing, built as a group project of three.<br><span class="tag">CLI</span><span class="tag">network analysis</span><span class="tag">team</span></div>
+        <div class="entry"><h3>Portal-style personal blog</h3>A blog designed after Indian government portals, with steganography experiments built in.<br><span class="tag">HTML/CSS</span><span class="tag">stego</span></div>
+      </section>
+
+      <section id="mini" hidden>
+        <h2>Mini-projects</h2>
+        <p>Small ML experiments. Every file in the vault below is public: anyone can open or download it. Nothing else on this site is offered for download.</p>
+
+        <div class="entry"><span class="status wip">IN PROGRESS</span><h3>Transformer from scratch</h3>Character-level tokenizer, then a bigram model, then self-attention, trained on tiny-Shakespeare.<br><span class="tag">PyTorch</span><span class="tag">attention</span>
+          <div class="vault"><h3>&gt; ML FILE VAULT: transformer</h3><div class="files" data-project="transformer"></div></div></div>
+
+        <div class="entry"><span class="status wip">IN PROGRESS</span><h3>Local agentic / RAG system</h3>Ollama with ChromaDB or FAISS for retrieval, running on local hardware.<br><span class="tag">Ollama</span><span class="tag">ChromaDB</span><span class="tag">FAISS</span>
+          <div class="vault"><h3>&gt; ML FILE VAULT: rag</h3><div class="files" data-project="rag"></div></div></div>
+
+        <div class="entry"><h3>Other ML files</h3>Notebooks, datasets and models that don’t belong to a project yet.
+          <div class="vault"><h3>&gt; ML FILE VAULT: misc</h3><div class="files" data-project="misc"></div></div></div>
+      </section>
+
+      <section id="learning" hidden>
+        <h2>Learning</h2>
+        <div class="entry"><h3>Now</h3>Transformer internals, local LLM deployment, retrieval pipelines, ROCm on an AMD GPU, more reverse engineering.</div>
+        <div class="entry"><h3>Done</h3>Networking (subnetting, ARP, TCP/UDP, traceroute, HSRP), Python backends (FastAPI, Django, Flask), NumPy, pandas and matplotlib, Node.js backend basics.</div>
+        <div class="entry"><h3>Next</h3>Agentic workflows, YARA rule writing, deeper binary exploitation.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="divider">⛧ ☾ ⛧</div>
+  <div class="footer">© DD — all exploits shown are for education and CTF practice.<br>Only files inside /ml-files/ are published for download.</div>
+</div>
+
+<script>
+/* ============ ADD YOUR ML FILES HERE ============
+   1. Put the file in the ml-files/ folder next to this page.
+   2. Add a line below. project must be: transformer, rag or misc.
+   Only files listed here, inside ml-files/, get a link. */
+const ML_FILES = [
+  // { project: "transformer", name: "bigram_model.ipynb", file: "bigram_model.ipynb", note: "Bigram baseline" },
+  // { project: "rag",         name: "rag_pipeline.py",    file: "rag_pipeline.py",    note: "ChromaDB retrieval" },
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll(".files").forEach(box => {
+  const items = ML_FILES.filter(f => f.project === box.dataset.project);
+  box.innerHTML = items.length
+    ? items.map(f => `<div class="file"><span>${esc(f.name)}${f.note ? " — " + esc(f.note) : ""}</span><a href="ml-files/${encodeURIComponent(f.file)}" download>[ DOWNLOAD ]</a></div>`).join("")
+    : '<div class="empty">&gt; vault empty. Files will appear here once added.</div>';
+});
+
+const tabs = [...document.querySelectorAll("[data-tab]")];
+function show(name){
+  if(!document.getElementById(name)) name = "about";
+  tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== name);
+  document.getElementById("activeFile").textContent = name;
+}
+tabs.forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+try {
+  const n = (parseInt(localStorage.getItem("v") || "0", 10) || 0) + 1;
+  localStorage.setItem("v", n);
+  document.getElementById("counter").textContent = String(n).padStart(6, "0");
+} catch(e) {}
+</script>
+</body>
+</html>
